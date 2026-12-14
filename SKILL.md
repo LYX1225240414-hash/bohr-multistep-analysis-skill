@@ -179,12 +179,24 @@ always names what is missing in `uncertainty`.
 
 ## Resources
 
+Package layout (all paths relative to the skill root):
+
 | Path | Purpose |
 |---|---|
-| `scripts/multistep_pipeline.py` | the whole chain, Python 3.8+, standard library only |
+| `SKILL.md` | this contract |
+| `SUBMISSION.md` | task choice, design and measured effect, three sections |
+| `GITHUB_URL.txt` | line 1: public repository; line 2: entry file |
+| `scripts/multistep_pipeline.py` | the whole chain, Python 3.8+, standard library only, version 1.0.0 |
 | `example/case_mini.json` | 19-row curing experiment, 3 groups, one missing cell, one duplicate |
 | `example/case_dirty.json` | comma decimals, parentheses, scientific notation, a sentinel, a missing key, CJK headers |
 | `example/case_single.json` | one row, no grouping factor |
+| `example/case_empty.json` | zero rows, used to check the partial path |
+| `example/case_inline.json` | table delivered as inline CSV text |
+| `example/case_nogroup.json` | two numeric columns, no grouping factor |
+
+Installation: none. No package is installed, no data file is downloaded, no
+environment variable is read. Version 1.0.0 of the script is the only version;
+it is authored for this submission and carries no third-party code.
 
 ## Minimal example
 
