@@ -1,0 +1,81 @@
+{
+ "case_id": "case-dirty-001",
+ "task": "Mixed decimal marks, parentheses, scientific notation and a missing key.",
+ "data_dictionary": {
+  "样品": {
+   "type": "string",
+   "description": "sample id"
+  },
+  "处理": {
+   "type": "string",
+   "allowed": [
+    "对照",
+    "加热"
+   ]
+  },
+  "强度": {
+   "type": "number",
+   "unit": "MPa"
+  },
+  "温度": {
+   "type": "number",
+   "unit": "K"
+  }
+ },
+ "measurements": [
+  {
+   "样品": "A1",
+   "处理": "对照",
+   "强度": "1.234,5",
+   "温度": "3×10^4"
+  },
+  {
+   "样品": "A2",
+   "处理": "对照",
+   "强度": "(12.3)",
+   "温度": "-999"
+  },
+  {
+   "样品": "A3",
+   "处理": "加热",
+   "强度": "48.2",
+   "温度": "2.9e4"
+  },
+  {
+   "样品": "A4",
+   "处理": "加热",
+   "强度": "abc",
+   "温度": "30500"
+  },
+  {
+   "样品": "A5",
+   "处理": "加热",
+   "强度": "NA",
+   "温度": "3.11e4"
+  },
+  {
+   "样品": "A6",
+   "处理": "对照",
+   "强度": "51.0",
+   "温度": "2.8e4"
+  },
+  {
+   "样品": "A7",
+   "处理": "加热",
+   "强度": "49.9"
+  },
+  {
+   "样品": "A8",
+   "处理": "对照",
+   "强度": "50.2",
+   "温度": "2.95e4"
+  }
+ ],
+ "output_contract": {
+  "cleaned_table": "csv",
+  "statistics": "json",
+  "figures": "svg",
+  "report": "md",
+  "status": "ok|partial"
+ }
+}
