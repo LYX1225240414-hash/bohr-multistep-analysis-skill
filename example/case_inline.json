@@ -1,0 +1,12 @@
+{
+ "case_id": "case-inline-001",
+ "task": "The table arrives as pasted CSV text, not as a record list.",
+ "measurements_csv": "run,arm,response\n1,control,10.1\n2,control,10.4\n3,control,9.8\n4,dosed,12.6\n5,dosed,13.1\n6,dosed,12.9\n7,dosed,13.4\n8,control,10.0\n",
+ "output_contract": {
+  "cleaned_table": "csv",
+  "statistics": "json",
+  "figures": "svg",
+  "report": "md",
+  "status": "ok|partial"
+ }
+}
