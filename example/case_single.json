@@ -1,0 +1,18 @@
+{
+ "case_id": "case-single-001",
+ "task": "One specimen only: descriptives are defined, no group test is possible.",
+ "measurements": [
+  {
+   "specimen": "S01",
+   "density": 2.41,
+   "porosity": 0.18
+  }
+ ],
+ "output_contract": {
+  "cleaned_table": "csv",
+  "statistics": "json",
+  "figures": "svg",
+  "report": "md",
+  "status": "ok|partial"
+ }
+}
