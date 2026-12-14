@@ -1,0 +1,12 @@
+{
+ "case_id": "case-empty-001",
+ "task": "Empty measurement sheet; the pipeline must say so instead of inventing rows.",
+ "measurements": [],
+ "output_contract": {
+  "cleaned_table": "csv",
+  "statistics": "json",
+  "figures": "svg",
+  "report": "md",
+  "status": "ok|partial"
+ }
+}
