@@ -1,0 +1,168 @@
+{
+ "case_id": "case-mini-001",
+ "task": "Compare compressive strength across three curing conditions, then check the association between curing age and strength.",
+ "data_dictionary": {
+  "specimen": {
+   "type": "string",
+   "description": "specimen identifier, unique per cast"
+  },
+  "cure": {
+   "type": "string",
+   "allowed": [
+    "air",
+    "water",
+    "sealed"
+   ],
+   "description": "curing condition"
+  },
+  "age_d": {
+   "type": "number",
+   "unit": "day",
+   "min": 7,
+   "max": 56,
+   "description": "curing age at testing"
+  },
+  "strength_mpa": {
+   "type": "number",
+   "unit": "MPa",
+   "min": 0,
+   "max": 120,
+   "description": "compressive strength"
+  }
+ },
+ "qc_rules": [
+  {
+   "check": "strength_mpa",
+   "action": "flag missing",
+   "policy": "do not impute"
+  },
+  {
+   "check": "duplicate rows",
+   "action": "keep first, link the rest",
+   "policy": "no row deletion"
+  }
+ ],
+ "measurements": [
+  {
+   "specimen": "S01",
+   "cure": "air",
+   "age_d": 7,
+   "strength_mpa": 28.4
+  },
+  {
+   "specimen": "S02",
+   "cure": "air",
+   "age_d": 14,
+   "strength_mpa": 31.2
+  },
+  {
+   "specimen": "S03",
+   "cure": "air",
+   "age_d": 28,
+   "strength_mpa": 33.8
+  },
+  {
+   "specimen": "S04",
+   "cure": "air",
+   "age_d": 56,
+   "strength_mpa": 35.1
+  },
+  {
+   "specimen": "S05",
+   "cure": "water",
+   "age_d": 7,
+   "strength_mpa": 34.6
+  },
+  {
+   "specimen": "S06",
+   "cure": "water",
+   "age_d": 14,
+   "strength_mpa": 39.8
+  },
+  {
+   "specimen": "S07",
+   "cure": "water",
+   "age_d": 28,
+   "strength_mpa": 44.2
+  },
+  {
+   "specimen": "S08",
+   "cure": "water",
+   "age_d": 56,
+   "strength_mpa": 47.9
+  },
+  {
+   "specimen": "S09",
+   "cure": "sealed",
+   "age_d": 7,
+   "strength_mpa": 30.1
+  },
+  {
+   "specimen": "S10",
+   "cure": "sealed",
+   "age_d": 14,
+   "strength_mpa": 34.0
+  },
+  {
+   "specimen": "S11",
+   "cure": "sealed",
+   "age_d": 28,
+   "strength_mpa": 37.6
+  },
+  {
+   "specimen": "S12",
+   "cure": "sealed",
+   "age_d": 56,
+   "strength_mpa": 40.3
+  },
+  {
+   "specimen": "S13",
+   "cure": "air",
+   "age_d": 14,
+   "strength_mpa": ""
+  },
+  {
+   "specimen": "S14",
+   "cure": "water",
+   "age_d": 28,
+   "strength_mpa": "NA"
+  },
+  {
+   "specimen": "S15",
+   "cure": "sealed",
+   "age_d": 14,
+   "strength_mpa": 33.6
+  },
+  {
+   "specimen": "S16",
+   "cure": "air",
+   "age_d": 7,
+   "strength_mpa": 27.9
+  },
+  {
+   "specimen": "S17",
+   "cure": "water",
+   "age_d": 7,
+   "strength_mpa": 35.4
+  },
+  {
+   "specimen": "S18",
+   "cure": "sealed",
+   "age_d": 28,
+   "strength_mpa": 38.1
+  },
+  {
+   "specimen": "S01",
+   "cure": "air",
+   "age_d": 7,
+   "strength_mpa": 28.4
+  }
+ ],
+ "output_contract": {
+  "cleaned_table": "csv with original values plus flags",
+  "statistics": "json with every quoted number",
+  "figures": "svg figure paths",
+  "report": "markdown report",
+  "status": "ok | partial | failed"
+ }
+}
